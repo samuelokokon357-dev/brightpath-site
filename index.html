@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brightpath Academy | Web Design Courses</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17123a;--bg:#f4f4ff;--card:#fff;--vio:#6c2bf0;--deep:#0d0730;--sun:#ffc83d;--wa:#0c8f41}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,6vw,4.4rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:22px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}section{padding:68px 0}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:22px;align-items:center;height:66px}nav b{margin-right:auto;font-size:1.2rem}nav a{color:#d9d3ff;text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font:700 1rem Figtree,sans-serif;background:var(--vio);color:#fff;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #6c2bf066}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.6}
+.wa{background:var(--wa)}nav a.btn{color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{background:radial-gradient(ellipse at 50% 110%,#6c2bf0,var(--deep) 70%);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:30px;align-items:center}
+.player{position:relative;aspect-ratio:16/10;border-radius:20px;background:#1d1452;border:1px solid #9d7bff;overflow:hidden}
+.player iframe,.player video{width:100%;height:100%;border:0}
+.screen{position:absolute;inset:9% 9% 24%;background:#fff;border-radius:10px;padding:6%;color:var(--ink)}
+.screen i{display:block;height:11%;margin-bottom:6%;border-radius:6px;background:#ddd6ff;width:0;transition:width .7s,background .7s}
+.screen i:nth-child(1){height:24%}
+#play{position:absolute;left:14px;bottom:12px}#cap{position:absolute;right:14px;bottom:22px;max-width:55%;font-size:.85rem;text-align:right}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.tabs button{background:#fff;color:var(--ink);border:2px solid #d5ccff}.tabs button[aria-selected=true]{background:var(--vio);color:#fff}
+.box{background:var(--card);border-radius:18px;padding:28px;border:1px solid #e3dfff}
+ul{padding-left:20px}.price{font:800 2.8rem "Bricolage Grotesque",sans-serif;margin:8px 0}
+.avatar{width:180px;height:180px;border-radius:24px;object-fit:cover;object-position:center 28%;display:block;border:5px solid #fff;box-shadow:0 14px 36px #17123a22}
+.demo{display:inline-block;background:#fff0c2;color:#6b4b00;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700}
+details{border-bottom:1px solid #d5ccff;padding:14px 0}summary{cursor:pointer;font-weight:700}
+label{display:block;font-weight:600;margin-top:12px}
+input,select{width:100%;padding:12px;border:2px solid #d5ccff;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.hp{position:absolute;left:-9999px}#msg{margin-top:14px;font-weight:600}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;border-radius:40px}
+footer{padding:40px 20px 90px;text-align:center;font-size:.9rem}
+#dash{display:none;padding:30px 0}body.admin #site{display:none}body.admin #dash{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.stats b{display:block;font-size:2rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid #e3dfff}
+.bar{height:10px;background:var(--vio);border-radius:6px;transition:width .5s;margin-bottom:10px}
+@media(max-width:720px){nav a:not(.btn){display:none}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.teach{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border:10px solid #fff;outline:3px solid var(--vio);border-radius:22px;box-shadow:18px 18px 0 #6c2bf033}
+@media(max-width:720px){.teach{grid-template-columns:1fr;gap:34px}}
+</style>
+</head>
+<body>
+<div id="site">
+<nav><div class="wrap"><b>Brightpath Academy</b><a href="#courses">Courses</a><a href="#instructor">Instructor</a><a href="#reviews">Testimonials</a><a class="btn" href="#register">Register</a></div></nav>
+
+<header class="hero"><section><div class="wrap grid">
+<div><h1>Learn to build websites people pay for</h1>
+<p style="margin:18px 0 26px;color:#d9d3ff">Practical, project-based classes. Finish with a live portfolio site you can show clients and employers.</p>
+<a class="btn" href="#register">Reserve my seat</a> <a class="btn" style="background:#ffffff22" href="#courses">See courses</a></div>
+<div class="player" style="aspect-ratio:16/9"><video controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/course-preview.mp4" aria-label="Course preview video"></video></div>
+</div></section></header>
+
+<section id="courses"><div class="wrap"><h2>Pick your course</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="grid box" style="align-items:start">
+<div><h3 id="cName"></h3><p id="cDesc"></p><ul id="cList"></ul></div>
+<div><p id="cWeeks"></p><p class="price" id="cPrice"></p><p><span class="demo">Sample price for demo</span></p><br><a class="btn" id="cta" href="#register">Register for this course</a></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>What you get</h2><div class="box">
+<details open><summary>Real projects, not only theory</summary><p>Each week ends with something you have built and can open on your phone.</p></details>
+<details><summary>Feedback on your work</summary><p>Your instructor reviews your projects and tells you what to fix next.</p></details>
+<details><summary>Portfolio and job preparation</summary><p>Leave with a portfolio page and practice pitching your first client.</p></details>
+</div></div></section>
+
+<section id="instructor"><div class="wrap teach"><img class="portrait" width="1086" height="1448" src="assets/samuel-okokon.webp" alt="Samuel Okokon, course instructor" loading="lazy"><div><h2>Meet your instructor</h2><p><b>Samuel Okokon</b> <span class="demo">Website Designer &amp; Developer</span></p><p>Learn through practical projects, guided feedback and hands-on website building. The goal is to help you create work you can confidently present to clients and employers.</p></div></div></section>
+
+<section id="reviews"><div class="wrap"><h2>Testimonials</h2><p><span class="demo">Demonstration content, not real reviews</span></p><br>
+<div class="box"><p id="quote" style="font-size:1.3rem"></p><p id="who"></p><br><button class="btn" id="next">Next testimonial</button></div></div></section>
+
+<section id="register"><div class="wrap grid" style="align-items:start">
+<div><h2>Register your interest</h2><p>Send the form and WhatsApp opens with your details filled in. Press send there to reach us.</p><br><a class="btn wa" data-wa>Chat on WhatsApp</a></div>
+<form class="box" id="form">
+<label>Full name<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label>Phone number<input name="phone" type="tel" required pattern="\+?[0-9 ]{10,17}" title="10 to 15 digits, for example 0803 123 4567" autocomplete="tel"></label>
+<label>Course of interest<select name="course" id="course" required></select></label>
+<label>Registration status<select name="status"><option>Enquiry</option><option>Ready to register</option></select></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p style="font-size:.85rem;margin:12px 0">We use these details only to contact you about this course.</p>
+<button class="btn" style="width:100%">Send and continue to WhatsApp</button>
+<p id="msg" role="status"></p>
+</form></div></section>
+<footer>Demonstration site. <a href="#dashboard">Staff dashboard</a></footer>
+<a class="btn wa float" data-wa>WhatsApp</a>
+</div>
+
+<main id="dash"><div class="wrap">
+<h2>Lead dashboard</h2><p id="mode"></p><br>
+<button class="btn" id="refresh">Refresh</button> <button class="btn" id="csv">Export CSV</button> <a class="btn" href="#top">Back to website</a>
+<div class="stats" id="stats"></div><div class="box" id="chart"></div><br>
+<label>Search leads<input id="search" placeholder="Name, email, phone or course"></label><br>
+<div class="box scroll"><table><thead><tr><th>Date<th>Name<th>Email<th>Phone<th>Course<th>Status</tr></thead><tbody id="rows"></tbody></table></div>
+</div></main>
+
+<script>
+// ===== EDIT THESE =====
+const CONFIG = {
+  API_URL: "",              // paste your Google Apps Script web app URL here
+  WHATSAPP: "2349123584511"
+};
+const COURSES = [
+ {name:"Web Design",price:"₦75,000",weeks:"6 weeks",desc:"Design and publish responsive websites.",list:["Layout, colour and type","HTML and CSS","Publishing a live site"]},
+ {name:"UI/UX Design",price:"₦90,000",weeks:"8 weeks",desc:"Design apps and sites that are easy to use.",list:["User research","Wireframes and prototypes","Usability testing"]},
+ {name:"Mobile App Development",price:"₦150,000",weeks:"12 weeks",desc:"Build a working mobile app from idea to release.",list:["JavaScript basics","App screens and navigation","Data and sign-in"]}
+];
+const QUOTES=[["I built my first business page during the course.","Sample student A"],["The weekly feedback helped me stop guessing.","Sample student B"],["I finally understand how to make a site fit a phone.","Sample student C"]];
+const STATUSES=["Enquiry","Ready to register","Contacted","Registered","Closed"];
+const $=s=>document.querySelector(s);
+const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+const waLink=t=>"https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink("Hello, I want to know more about your courses.");a.target="_blank";a.rel="noopener"});
+
+// Courses
+function pick(i){const c=COURSES[i];$("#cName").textContent=c.name;$("#cDesc").textContent=c.desc;$("#cWeeks").textContent=c.weeks;$("#cPrice").textContent=c.price;
+ $("#cList").replaceChildren(...c.list.map(x=>el("li",x)));$("#course").value=c.name;
+ [...$("#tabs").children].forEach((b,n)=>b.setAttribute("aria-selected",n===i))}
+COURSES.forEach((c,i)=>{const b=el("button",c.name);b.className="btn";b.role="tab";b.onclick=()=>pick(i);$("#tabs").append(b);$("#course").append(el("option",c.name))});
+pick(0);
+let q=0;const quote=()=>{$("#quote").textContent="“"+QUOTES[q][0]+"”";$("#who").textContent=QUOTES[q][1]+" (demo)"};
+$("#next").onclick=()=>{q=(q+1)%QUOTES.length;quote()};quote();
+
+// Storage: Google Sheet when API_URL is set, otherwise this browser only
+let key="";
+const local=()=>JSON.parse(localStorage.getItem("leads")||"[]");
+async function api(body){
+ if(CONFIG.API_URL){const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});const d=await r.json();if(!d.ok)throw Error(d.error);return d}
+ const all=local();
+ if(body.action==="add")all.unshift({...body.lead,id:Date.now()+"",date:new Date().toISOString()});
+ if(body.action==="update")all.forEach(l=>{if(l.id===body.id)l.status=body.status});
+ localStorage.setItem("leads",JSON.stringify(all));return{ok:true,leads:all}}
+
+$("#form").onsubmit=async e=>{
+ e.preventDefault();const f=e.target,btn=f.querySelector("button"),lead=Object.fromEntries(new FormData(f));
+ if(lead.website)return;delete lead.website;
+ const digits=lead.phone.replace(/\D/g,"").length;
+ if(digits<10||digits>15){$("#msg").textContent="Enter a phone number with 10 to 15 digits.";return}
+ const link=waLink(`Hello, I am ${lead.name}. I am interested in ${lead.course}.\nStatus: ${lead.status}\nEmail: ${lead.email}\nPhone: ${lead.phone}`);
+ const a=el("a","Open WhatsApp");a.href=link;a.className="btn wa";
+ btn.disabled=true;$("#msg").textContent="Saving your details…";
+ try{await api({action:"add",lead});f.reset();$("#msg").replaceChildren("Details saved. Opening WhatsApp… ",a);setTimeout(()=>location.href=link,900)}
+ catch(err){$("#msg").replaceChildren("Your details were not saved. Try again, or message us directly: ",a)}
+ btn.disabled=false};
+
+// Dashboard
+let leads=[];
+function draw(){
+ const s=$("#search").value.toLowerCase(),count=x=>leads.filter(l=>l.status===x).length;
+ $("#stats").replaceChildren(...[["Total leads",leads.length],["Ready to register",count("Ready to register")],["Registered",count("Registered")],["Conversion rate",(leads.length?Math.round(count("Registered")/leads.length*100):0)+"%"]].map(([t,n])=>{const d=el("div",t);d.className="box";d.prepend(el("b",n));return d}));
+ $("#chart").replaceChildren(...COURSES.flatMap(c=>{const n=leads.filter(l=>l.course===c.name).length,b=el("div");b.className="bar";b.style.width=(leads.length?n/leads.length*100:0)+"%";return[el("p",c.name+": "+n),b]}));
+ $("#rows").replaceChildren(...leads.filter(l=>[l.name,l.email,l.phone,l.course].join(" ").toLowerCase().includes(s)).map(l=>{
+  const tr=el("tr");[new Date(l.date).toLocaleDateString(),l.name,l.email,l.phone,l.course].forEach(v=>tr.append(el("td",v)));
+  const sel=el("select");STATUSES.forEach(x=>sel.append(el("option",x)));sel.value=l.status;sel.setAttribute("aria-label","Status of "+l.name);
+  sel.onchange=async()=>{try{await api({action:"update",key,id:l.id,status:sel.value});l.status=sel.value;draw()}catch(e){alert("Status not saved. Try again.");sel.value=l.status}};
+  const td=el("td");td.append(sel);tr.append(td);return tr}))}
+async function load(){
+ $("#mode").textContent="Loading…";
+ try{leads=(await api({action:"list",key})).leads;draw();$("#mode").textContent=CONFIG.API_URL?"Connected to your Google Sheet.":"Demo mode: leads are saved in this browser only. Set API_URL to share them across devices."}
+ catch(e){key="";$("#mode").textContent="Could not load leads. Check the password and connection, then press Refresh."}}
+function route(){const admin=location.hash==="#dashboard";document.body.classList.toggle("admin",admin);if(!admin)return;
+ if(CONFIG.API_URL&&!key)key=prompt("Dashboard password")||"";load()}
+addEventListener("hashchange",route);route();
+$("#refresh").onclick=route;$("#search").oninput=draw;
+$("#csv").onclick=()=>{const cell=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+ const rows=[["date","name","email","phone","course","status"],...leads.map(l=>[l.date,l.name,l.email,l.phone,l.course,l.status])];
+ const a=el("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv"}));a.download="leads.csv";a.click()};
+</script>
+</body>
+</html>
