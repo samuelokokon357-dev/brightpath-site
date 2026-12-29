@@ -29,7 +29,7 @@ nav a{color:#d9d3ff;text-decoration:none}
 nav a.btn{color:#fff;padding:10px 18px;font-size:.92rem}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-/* Primary High-Converting CTA Pulse + Shimmer */
+/* Primary CTA Pulse + Shimmer (used selectively so it stands out) */
 .btn-cta-pulse{position:relative;overflow:hidden;background:var(--wa);color:#fff;font-weight:700;box-shadow:0 0 0 0 rgba(22,163,74,.65);animation:ctaPulse 2s infinite cubic-bezier(.66,0,0,1)}
 .btn-cta-pulse:hover{background:var(--wa-dark);transform:translateY(-2px)}
 @keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.65)}70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
@@ -56,12 +56,18 @@ ul{padding-left:20px;margin-top:10px}
 .perk h3{font-size:1.2rem;margin-bottom:8px;color:var(--deep)}
 .perk p{color:#3c3663;font-size:.98rem}
 
+/* FAQ */
+.faq-list{display:grid;gap:14px}
+.faq-item{background:var(--card);border:1px solid #e3dfff;border-radius:14px;padding:20px 24px}
+.faq-item h3{font-size:1.12rem;margin-bottom:6px;color:var(--deep)}
+.faq-item p{color:#3c3663;font-size:.98rem}
+
 label{display:block;font-weight:600;margin-top:12px}
 input,select{width:100%;padding:12px;border:2px solid #d5ccff;border-radius:10px;font:inherit;background:#fff;color:var(--ink);margin-top:4px}
 .hp{position:absolute;left:-9999px}#msg{margin-top:14px;font-weight:600}
 
 /* Desktop Floating Button + Mobile Full-Width Sticky Bar */
-.float{position:fixed;right:18px;bottom:18px;z-index:30;border-radius:40px;padding:13px 22px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;border-radius:40px;padding:13px 22px;box-shadow:0 10px 24px #16a34a44}
 .mobile-sticky-whatsapp{display:none}
 footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
 
@@ -98,7 +104,8 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
   <a href="#courses">Courses</a>
   <a href="#instructor">Instructor</a>
   <a href="#reviews">Testimonials</a>
-  <a class="btn btn-cta-pulse" href="https://chat.whatsapp.com/HZG8XfklrhS0E0LGhog12H" target="_blank" rel="noopener">Join Now</a>
+  <a href="#faq">FAQ</a>
+  <a class="btn wa" href="https://chat.whatsapp.com/HZG8XfklrhS0E0LGhog12H" target="_blank" rel="noopener">Join Now</a>
 </div></nav>
 
 <header class="hero"><section><div class="wrap grid">
@@ -109,7 +116,7 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
       <a class="btn btn-cta-pulse" data-group>Join the WhatsApp Group Now →</a>
       <a class="btn" style="background:#ffffff22" href="#courses">See courses</a>
     </div>
-    <p class="trust-line">✓ Hands-on weekly projects &nbsp;•&nbsp; ✓ Live feedback on WhatsApp &nbsp;•&nbsp; ✓ Beginner-friendly</p>
+    <p class="trust-line">✓ Hands-on weekly projects &nbsp;•&nbsp; ✓ Live feedback on WhatsApp &nbsp;•&nbsp; ✓ Smartphone-friendly</p>
   </div>
   <div>
     <div class="player"><video controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/course-preview.mp4" aria-label="Course preview video"></video></div>
@@ -131,7 +138,7 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
       <p class="price" id="cPrice"></p>
       <p><span class="badge badge-hot">Early-Bird Cohort Price • Limited Seats</span></p>
       <p style="font-size:.88rem;color:#4a4470;margin:10px 0 18px">Includes live project reviews, portfolio setup guide &amp; direct WhatsApp class access.</p>
-      <a class="btn btn-cta-pulse" id="cta" style="width:100%" href="#register">Join Now</a>
+      <a class="btn wa" id="cta" style="width:100%" href="#register">Join Now</a>
     </div>
   </div>
 </div></section>
@@ -158,9 +165,31 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
 <section id="reviews"><div class="wrap">
   <h2>Testimonials</h2>
   <div class="box">
-    <p id="quote" style="font-size:1.3rem;margin-bottom:10px"></p>
+    <p id="quote" style="font-size:1.25rem;margin-bottom:12px;color:var(--deep)"></p>
     <p id="who" style="font-weight:700;color:var(--vio)"></p><br>
     <button class="btn" id="next">Next testimonial</button>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:16px"><div class="wrap">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Do I need a laptop to start?</h3>
+      <p>No, you don't. You can actually get started right from your smartphone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do I need prior experience?</h3>
+      <p>Not at all. The lessons are designed specifically to help smartphone users get started, so you can begin right where you are—your smartphone is all you need.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When are the classes held, and are replays available?</h3>
+      <p>Yes, replays are available. We offer both live classes and pre-recorded videos so you can learn at your own pace and convenience.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does payment work?</h3>
+      <p>Payments are made via bank transfer, and the account details will be provided. We also offer installment options in case you prefer to pay in stages.</p>
+    </div>
   </div>
 </div></section>
 
@@ -177,10 +206,9 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
     <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
     <label>Phone number<input name="phone" type="tel" required pattern="\+?[0-9 ]{10,17}" title="10 to 15 digits, for example 0803 123 4567" autocomplete="tel" placeholder="0803 123 4567"></label>
     <label>Course of interest<select name="course" id="course" required></select></label>
-    <label>Registration status<select name="status"><option selected>Ready to register</option><option>Enquiry</option></select></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p style="font-size:.82rem;margin:12px 0;color:#4a4470">We use these details only to contact you about this course.</p>
-    <button class="btn btn-cta-pulse" style="width:100%">Join Now &amp; Open WhatsApp</button>
+    <button class="btn wa" style="width:100%">Join Now &amp; Open WhatsApp</button>
     <p id="msg" role="status"></p>
   </form>
 </div></section>
@@ -188,7 +216,7 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
 <footer>© Brightpath Academy &nbsp;•&nbsp; <a href="#dashboard">Staff dashboard</a></footer>
 
 <!-- Desktop floating pill -->
-<a class="btn btn-cta-pulse float" data-group>Join WhatsApp Group →</a>
+<a class="btn wa float" data-group>Join WhatsApp Group →</a>
 
 <!-- Mobile full-width sticky bottom bar -->
 <div class="mobile-sticky-whatsapp">
@@ -207,7 +235,7 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
 <script>
 // ===== EDIT THESE =====
 const CONFIG = {
-  API_URL: "",              // paste your Google Apps Script web app URL here
+  API_URL: "",              // paste your Google Apps Script Web App URL here
   WHATSAPP: "2349123584511",
   GROUP_LINK: "https://chat.whatsapp.com/HZG8XfklrhS0E0LGhog12H"
 };
@@ -216,7 +244,11 @@ const COURSES = [
  {name:"UI/UX Design",price:"₦90,000",weeks:"8 weeks",desc:"Design apps and sites that are easy to use.",list:["User research","Wireframes and prototypes","Usability testing"]},
  {name:"Mobile App Development",price:"₦150,000",weeks:"12 weeks",desc:"Build a working mobile app from idea to release.",list:["JavaScript basics","App screens and navigation","Data and sign-in"]}
 ];
-const QUOTES=[["I built my first business page during the course.","Sample student A"],["The weekly feedback helped me stop guessing.","Sample student B"],["I finally understand how to make a site fit a phone.","Sample student C"]];
+const QUOTES = [
+  ["Thank you, Coach, for teaching me. This masterclass helped me design and actually bring my ideas to life. I'd recommend it to anyone who wants to change their life and learn how to turn ideas into reliable digital solutions.", "— Joshua Offort"],
+  ["Finding this course—and deciding to stick with it—is the one choice that changed my life this year and for the years ahead. I'm making six figures now, and it's wild how much a small amount of time here has paid off.", "— Emedion Cletus"],
+  ["Big shoutout to the instructor for taking the time to make sure I understood every detail and could put it into practice. He was patient while I learned so I could keep up and follow through, and any time I had a tough question, he guided me and replied fast.", "— Igboro Williams"]
+];
 const STATUSES=["Ready to register","Enquiry","Contacted","Registered","Closed"];
 const $=s=>document.querySelector(s);
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
@@ -240,6 +272,7 @@ function pick(i){
 COURSES.forEach((c,i)=>{const b=el("button",c.name);b.className="btn";b.role="tab";b.onclick=()=>pick(i);$("#tabs").append(b);$("#course").append(el("option",c.name))});
 pick(0);
 
+// Testimonials
 let q=0;const quote=()=>{$("#quote").textContent="“"+QUOTES[q][0]+"”";$("#who").textContent=QUOTES[q][1]};
 $("#next").onclick=()=>{q=(q+1)%QUOTES.length;quote()};quote();
 
@@ -256,6 +289,7 @@ async function api(body){
 $("#form").onsubmit=async e=>{
  e.preventDefault();const f=e.target,btn=f.querySelector("button"),lead=Object.fromEntries(new FormData(f));
  if(lead.website)return;delete lead.website;
+ lead.status="Ready to register";
  const digits=lead.phone.replace(/\D/g,"").length;
  if(digits<10||digits>15){$("#msg").textContent="Enter a phone number with 10 to 15 digits.";return}
  const link=CONFIG.GROUP_LINK;
