@@ -56,6 +56,15 @@ ul{padding-left:20px;margin-top:10px}
 .perk h3{font-size:1.2rem;margin-bottom:8px;color:var(--deep)}
 .perk p{color:#3c3663;font-size:.98rem}
 
+/* Testimonials Grid */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review-card{background:var(--card);border:1px solid #e3dfff;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.review-quote{font-size:1rem;line-height:1.65;color:var(--deep)}
+.review-author{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #ece8ff}
+.profile-icon{width:34px;height:34px;flex:0 0 34px;border-radius:999px;background:#ede7ff;color:var(--vio);display:inline-flex;align-items:center;justify-content:center}
+.profile-icon svg{width:18px;height:18px}
+.review-name{font-weight:700;font-size:.95rem;color:var(--ink)}
+
 /* FAQ */
 .faq-list{display:grid;gap:14px}
 .faq-item{background:var(--card);border:1px solid #e3dfff;border-radius:14px;padding:20px 24px}
@@ -164,11 +173,7 @@ footer{padding:40px 20px 100px;text-align:center;font-size:.9rem;color:#4a4470}
 
 <section id="reviews"><div class="wrap">
   <h2>Testimonials</h2>
-  <div class="box">
-    <p id="quote" style="font-size:1.25rem;margin-bottom:12px;color:var(--deep)"></p>
-    <p id="who" style="font-weight:700;color:var(--vio)"></p><br>
-    <button class="btn" id="next">Next testimonial</button>
-  </div>
+  <div class="reviews-grid" id="reviewsGrid"></div>
 </div></section>
 
 <section id="faq" style="padding-top:16px"><div class="wrap">
@@ -245,9 +250,9 @@ const COURSES = [
  {name:"Mobile App Development",price:"₦150,000",weeks:"12 weeks",desc:"Build a working mobile app from idea to release.",list:["JavaScript basics","App screens and navigation","Data and sign-in"]}
 ];
 const QUOTES = [
-  ["Thank you, Coach, for teaching me. This masterclass helped me design and actually bring my ideas to life. I'd recommend it to anyone who wants to change their life and learn how to turn ideas into reliable digital solutions.", "— Joshua Offort"],
-  ["Finding this course—and deciding to stick with it—is the one choice that changed my life this year and for the years ahead. I'm making six figures now, and it's wild how much a small amount of time here has paid off.", "— Emedion Cletus"],
-  ["Big shoutout to the instructor for taking the time to make sure I understood every detail and could put it into practice. He was patient while I learned so I could keep up and follow through, and any time I had a tough question, he guided me and replied fast.", "— Igboro Williams"]
+  ["Thank you, Coach, for teaching me. This masterclass helped me design and actually bring my ideas to life. I'd recommend it to anyone who wants to change their life and learn how to turn ideas into reliable digital solutions.", "Joshua Offort"],
+  ["Finding this course—and deciding to stick with it—is the one choice that changed my life this year and for the years ahead. I'm making six figures now, and it's wild how much a small amount of time here has paid off.", "Emedion Cletus"],
+  ["Big shoutout to the instructor for taking the time to make sure I understood every detail and could put it into practice. He was patient while I learned so I could keep up and follow through, and any time I had a tough question, he guided me and replied fast.", "Igboro Williams"]
 ];
 const STATUSES=["Ready to register","Enquiry","Contacted","Registered","Closed"];
 const $=s=>document.querySelector(s);
@@ -272,9 +277,32 @@ function pick(i){
 COURSES.forEach((c,i)=>{const b=el("button",c.name);b.className="btn";b.role="tab";b.onclick=()=>pick(i);$("#tabs").append(b);$("#course").append(el("option",c.name))});
 pick(0);
 
-// Testimonials
-let q=0;const quote=()=>{$("#quote").textContent="“"+QUOTES[q][0]+"”";$("#who").textContent=QUOTES[q][1]};
-$("#next").onclick=()=>{q=(q+1)%QUOTES.length;quote()};quote();
+// Testimonials (all 3 visible at once with a person/profile icon below each quote)
+const personIconSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.14 0-7.5 2.01-7.5 4.5v.75a.75.75 0 0 0 .75.75h13.5a.75.75 0 0 0 .75-.75v-.75c0-2.49-3.36-4.5-7.5-4.5Z"/></svg>';
+$("#reviewsGrid").replaceChildren(...QUOTES.map(([text, name]) => {
+  const card = document.createElement("article");
+  card.className = "review-card";
+
+  const quoteP = document.createElement("p");
+  quoteP.className = "review-quote";
+  quoteP.textContent = "“" + text + "”";
+
+  const authorRow = document.createElement("div");
+  authorRow.className = "review-author";
+
+  const icon = document.createElement("span");
+  icon.className = "profile-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = personIconSVG;
+
+  const authorName = document.createElement("span");
+  authorName.className = "review-name";
+  authorName.textContent = name;
+
+  authorRow.append(icon, authorName);
+  card.append(quoteP, authorRow);
+  return card;
+}));
 
 // Storage: Google Sheet when API_URL is set, otherwise this browser only
 let key="";
